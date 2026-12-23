@@ -22,14 +22,15 @@ export const SOCIAL_LINKS = [
   { id: 'linkedin', label: 'LinkedIn', url: '' },
 ]
 
+const CHARACTER_IMAGE_BASE = `${import.meta.env.BASE_URL}images/character/`
 export const CHARACTER_ASSETS = {
   width: 1086,
   height: 1448,
   eyeSystem: {
-    sclera: '/images/character/eye-system/sclera.png',
-    iris: '/images/character/eye-system/iris.png',
-    faceMask: '/images/character/eye-system/face-mask.png',
-    eyelidsClosed: '/images/character/eye-system/eyelids-closed.png',
+    sclera: `${CHARACTER_IMAGE_BASE}eye-system/sclera.png`,
+    iris: `${CHARACTER_IMAGE_BASE}eye-system/iris.png`,
+    faceMask: `${CHARACTER_IMAGE_BASE}eye-system/face-mask.png`,
+    eyelidsClosed: `${CHARACTER_IMAGE_BASE}eye-system/eyelids-closed.png`,
     // Compensation for unmodified 1254×1254 iris.png (visible circle bbox 141..1089, center 615.0, 624.5)
     irisOffsetX: '-49.043%',
     irisOffsetY: '-49.801%',
@@ -59,11 +60,11 @@ export const CHARACTER_ASSETS = {
       label: 'Idle',
     },
     celebrate: {
-      src: '/images/character/celebrate.png',
+      src: `${CHARACTER_IMAGE_BASE}celebrate.png`,
       label: 'Celebrate',
     },
     'thumbs-up': {
-      src: '/images/character/thumbs-up.png',
+      src: `${CHARACTER_IMAGE_BASE}thumbs-up.png`,
       label: 'Thumbs Up',
     },
   },

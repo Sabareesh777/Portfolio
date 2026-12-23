@@ -1,4 +1,7 @@
+
 import { useCallback, useEffect, useState } from 'react'
+
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '')
 
 function normalizePath(rawPath) {
   if (!rawPath || rawPath === '/') return '/'
@@ -6,8 +9,25 @@ function normalizePath(rawPath) {
   return trimmed || '/'
 }
 
-export function parseRoute(pathname) {
+function stripBasePath(pathname) {
   const clean = normalizePath(pathname)
+
+  if (BASE_PATH && clean.startsWith(`${BASE_PATH}/`)) {
+    return clean.slice(BASE_PATH.length) || '/'
+  }
+
+  if (clean === BASE_PATH) return '/'
+
+  return clean
+}
+
+function addBasePath(pathname) {
+  const clean = normalizePath(pathname)
+  return `${BASE_PATH}${clean === '/' ? '/' : clean}`
+}
+
+export function parseRoute(pathname) {
+  const clean = stripBasePath(pathname)
 
   if (clean === '/projects') {
     return { name: 'projects', pathname: clean, slug: null }
@@ -15,6 +35,7 @@ export function parseRoute(pathname) {
 
   if (clean.startsWith('/projects/')) {
     const slug = decodeURIComponent(clean.slice('/projects/'.length))
+
     if (slug && !slug.includes('/')) {
       return { name: 'project-detail', pathname: clean, slug }
     }
@@ -36,9 +57,7 @@ export function useRoute() {
     }
 
     window.addEventListener('popstate', handlePopState)
-    return () => {
-      window.removeEventListener('popstate', handlePopState)
-    }
+    return () => window.removeEventListener('popstate', handlePopState)
   }, [])
 
   const navigate = useCallback((to, { replace = false } = {}) => {
@@ -46,7 +65,7 @@ export function useRoute() {
 
     const [pathPart, hashPart] = to.split('#')
     const targetPath = normalizePath(pathPart || '/')
-    const fullUrl = hashPart ? `${targetPath}#${hashPart}` : targetPath
+    const fullUrl = `${addBasePath(targetPath)}${hashPart ? `#${hashPart}` : ''}`
 
     if (replace) {
       window.history.replaceState(null, '', fullUrl)
@@ -54,8 +73,7 @@ export function useRoute() {
       window.history.pushState(null, '', fullUrl)
     }
 
-    const nextRoute = parseRoute(targetPath)
-    setRoute(nextRoute)
+    setRoute(parseRoute(fullUrl.split('#')[0]))
 
     if (hashPart) {
       window.requestAnimationFrame(() => {
