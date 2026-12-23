@@ -1,0 +1,75 @@
+import { useCallback, useEffect, useState } from 'react'
+
+function normalizePath(rawPath) {
+  if (!rawPath || rawPath === '/') return '/'
+  const trimmed = rawPath.replace(/\/+$/, '')
+  return trimmed || '/'
+}
+
+export function parseRoute(pathname) {
+  const clean = normalizePath(pathname)
+
+  if (clean === '/projects') {
+    return { name: 'projects', pathname: clean, slug: null }
+  }
+
+  if (clean.startsWith('/projects/')) {
+    const slug = decodeURIComponent(clean.slice('/projects/'.length))
+    if (slug && !slug.includes('/')) {
+      return { name: 'project-detail', pathname: clean, slug }
+    }
+  }
+
+  return { name: 'home', pathname: '/', slug: null }
+}
+
+export function useRoute() {
+  const [route, setRoute] = useState(() =>
+    typeof window === 'undefined'
+      ? { name: 'home', pathname: '/', slug: null }
+      : parseRoute(window.location.pathname),
+  )
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setRoute(parseRoute(window.location.pathname))
+    }
+
+    window.addEventListener('popstate', handlePopState)
+    return () => {
+      window.removeEventListener('popstate', handlePopState)
+    }
+  }, [])
+
+  const navigate = useCallback((to, { replace = false } = {}) => {
+    if (typeof window === 'undefined') return
+
+    const [pathPart, hashPart] = to.split('#')
+    const targetPath = normalizePath(pathPart || '/')
+    const fullUrl = hashPart ? `${targetPath}#${hashPart}` : targetPath
+
+    if (replace) {
+      window.history.replaceState(null, '', fullUrl)
+    } else if (window.location.pathname + window.location.hash !== fullUrl) {
+      window.history.pushState(null, '', fullUrl)
+    }
+
+    const nextRoute = parseRoute(targetPath)
+    setRoute(nextRoute)
+
+    if (hashPart) {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          const targetEl = document.getElementById(hashPart)
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'auto', block: 'start' })
+          }
+        })
+      })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
+  }, [])
+
+  return { route, navigate }
+}

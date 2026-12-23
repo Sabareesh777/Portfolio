@@ -66,51 +66,82 @@ App
 
 The hierarchy is provisional and may be refined after design research.
 
-## 4. Proposed Folder Structure
+## 4. Folder Structure (Current & Proposed)
 
-my-portfolio/
+ai-portfolio/
 |
 |-- public/
 |   |
+|   |-- favicon.svg               # Existing starter asset
+|   |-- icons.svg                 # Existing starter sprite
 |   |-- images/
-|   |-- character/
-|   |-- projects/
-|   |-- icons/
+|   |   |-- character/            # Implemented: celebrate.png, thumbs-up.png (1086×1448)
+|   |   |   |-- eye-system/       # Implemented (active): sclera.png, iris.png, face-mask.png, eyelids-closed.png
+|   |-- character/                # (proposed / unused)
+|   |-- projects/                 # (proposed)
+|   |-- icons/                    # (proposed)
 |
 |-- src/
 |   |
+|   |-- assets/                   # Existing starter assets (hero.png, react.svg, vite.svg)
+|   |
 |   |-- components/
 |   |   |
-|   |   |-- Navbar.jsx
-|   |   |-- Hero.jsx
-|   |   |-- Character.jsx
-|   |   |-- About.jsx
-|   |   |-- Skills.jsx
-|   |   |-- Projects.jsx
-|   |   |-- ProjectCard.jsx
-|   |   |-- Experience.jsx
-|   |   |-- MiniGame.jsx
-|   |   |-- Contact.jsx
-|   |   |-- Footer.jsx
+|   |   |-- Navbar.jsx            # Implemented
+|   |   |-- PortfolioStage.jsx    # Implemented (shared single Character owner, Hero <-> Skills sticky transition)
+|   |   |-- Hero.jsx              # Implemented (Hero layout shell; Character owned by PortfolioStage)
+|   |   |-- HeroContent.jsx       # Implemented (eyebrow, h1, intro, CTAs, conditional socials)
+|   |   |-- Character.jsx         # Implemented (4-layer stationary eye system, dual iris rAF tracking, eyelid-only blink, reactions)
+|   |   |-- About.jsx             # Implemented (#about Stage A/B/C state, FLIP trigger, focus & inert coordination)
+|   |   |-- AboutInvitation.jsx   # Implemented (organic liquid-glass speech bubble button)
+|   |   |-- AboutConversation.jsx # Implemented (liquid-glass dialog, FLIP expansion, message stream, topic chips)
+|   |   |-- Skills.jsx            # Implemented (#skills section, active category, one-time reveal state)
+|   |   |-- SkillsArc.jsx         # Implemented (open 180° radial arc, keyboard tablist navigation)
+|   |   |-- SkillSegment.jsx      # Implemented (SVG arc sector visual + native accessible button)
+|   |   |-- SkillDetails.jsx      # Implemented (unboxed editorial skill readout)
+|   |   |-- ProjectsTeaser.jsx    # Implemented (main-page #projects teaser linking to /projects)
+|   |   |-- projects/             # Implemented (Milestone 1: Curved 3D /projects gallery & header)
+|   |   |   |-- ProjectsGallery.jsx
+|   |   |   |-- CurvedProjectTrack.jsx
+|   |   |   |-- ProjectGalleryItem.jsx
+|   |   |   |-- ProjectGalleryHeader.jsx
+|   |   |-- ProjectCard.jsx       # (proposed)
+|   |   |-- Experience.jsx        # (proposed)
+|   |   |-- MiniGame.jsx          # (proposed)
+|   |   |-- Contact.jsx           # (proposed)
+|   |   |-- Footer.jsx            # (proposed)
 |   |
 |   |-- hooks/
-|   |   |-- useMousePosition.js
-|   |   |-- useIntersectionObserver.js
+|   |   |-- useActiveSection.js   # Implemented (IntersectionObserver active-section tracker)
+|   |   |-- useRoute.js           # Implemented (native History API router: /, /projects, /projects/:slug)
+|   |   |-- useTheme.js           # Implemented (scoped Dark/Light/System theme persistence for Projects)
+|   |   |-- useMousePosition.js   # (proposed)
+|   |   |-- useIntersectionObserver.js  # (proposed)
 |   |
 |   |-- data/
-|   |   |-- projects.js
-|   |   |-- skills.js
+|   |   |-- navigation.js         # Implemented (brand, nav links, Contact CTA, tracked IDs)
+|   |   |-- hero.js               # Implemented (Hero copy, CTAs, empty social URLs, character assets & timings)
+|   |   |-- skills.js             # Implemented (6 confirmed skill categories, no Cybersecurity or ratings)
+|   |   |-- about.js              # Implemented (invitation, intro messages, 4 structured hybrid conversation topics)
+|   |   |-- projects.js           # Implemented (5 structured projects; editorial placeholders pending real screenshots)
+|   |   |-- projects.js           # (proposed)
 |   |
 |   |-- styles/
-|   |   |-- animations.css
+|   |   |-- animations.css        # Implemented (Hero atmosphere, eye layers, stage transition, Skills arc reveal & reduced-motion)
+|   |   |-- projects.css          # Implemented (scoped dark/light tokens, concave 3D gallery stage, header & theme controls)
 |   |
-|   |-- App.jsx
-|   |-- main.jsx
-|   |-- index.css
+|   |-- App.css                   # Existing starter styles (unimported)
+|   |-- App.jsx                   # Implemented (lifts isAboutOpen, mounts Navbar and PortfolioStage)
+|   |-- main.jsx                  # Existing Vite entry
+|   |-- index.css                 # Tailwind v4 import, Hero & Navbar tokens, base layer rules
 |
+|-- .gitignore
+|-- eslint.config.js
 |-- index.html
 |-- package.json
-|-- vite.config.js
+|-- package-lock.json
+|-- README.md
+|-- vite.config.js                # @vitejs/plugin-react + @tailwindcss/vite + devtools
 |
 |-- rules.md
 |-- design.md
@@ -118,7 +149,7 @@ my-portfolio/
 |-- decisions.md
 |-- memory.md
 
-Note: This is a proposed structure. Create files only when they are required by the approved implementation.
+Note: Files marked `(proposed)` have not been created yet. Create them only when required by the approved implementation.
 
 ## 5. Component Responsibilities
 

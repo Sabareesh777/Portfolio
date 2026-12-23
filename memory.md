@@ -2,8 +2,8 @@
 ## Interactive Personal Developer Portfolio
 
 **Version:** 1.0  
-**Last Updated:** 21 December 2026  
-**Current Phase:** Project Documentation
+**Last Updated:** 22 December 2026  
+**Current Phase:** Implementation (Milestone 1 Curved `/projects` Gallery Completed — Awaiting Review)
 
 ---
 
@@ -103,7 +103,7 @@ The final order and layout are subject to design research and approval.
 | rules.md | Initialised |
 | design.md | Initialised |
 | architecture.md | Initialised |
-| decisions.md | Initialised |
+| decisions.md | Initialised (renamed from `decision.md` via `git mv`) |
 | memory.md | Initialised |
 
 ---
@@ -119,18 +119,31 @@ The final order and layout are subject to design research and approval.
 - Established responsive design requirements.
 - Established section-by-section workflow.
 - Created initial documentation structure.
+- Initialized Git repository inside `ai-portfolio/` (`main` tracking `origin/main`).
+- Renamed `decision.md` to `decisions.md` via `git mv` to match all documentation references.
+- Installed and configured Tailwind CSS v4 (`tailwindcss` and `@tailwindcss/vite` `^4.3.5`).
+- Implemented the floating dark capsule Navbar (`src/components/Navbar.jsx`, `src/data/navigation.js`, `src/hooks/useActiveSection.js`) with `Sabareesh` / `R` identity, inline SVGs, accessible mobile/tablet disclosure menu, focus trapping, `Escape`/resize dismissal, `prefers-reduced-motion` support, and `IntersectionObserver` active-section tracking.
+- Applied post-review Navbar refinements: locked `html` root font size to `16px` across breakpoints (moving starter `18px` sizing to `body`), included the visible brand link in the mobile focus trap, moved focus safely to destination sections (via temporary `tabindex="-1"`) with detached-element guards on restore, added `overscroll-contain` and a reduced-motion-safe backdrop fade-in, ranked active sections by visible intersection height, centered desktop links with `grid-cols-[1fr_auto_1fr]`, and added safe-area offsets to `.skip-link`.
+- Implemented the approved Editorial Split Stage Hero section (`src/components/Hero.jsx`, `src/components/HeroContent.jsx`, `src/components/Character.jsx`, `src/data/hero.js`, `src/styles/animations.css`) replacing the Vite starter demo inside `<main id="main-content">`.
+- Replaced the flat inline SVG placeholder character with the four supplied stylized 3D-style character images, aligned onto a uniform `720×920` transparent PNG canvas (`public/images/character/{idle,blink,celebrate,thumbs-up}.png`) with bottom-edge grounding and premultiplied-alpha edge cleanup.
+- Implemented the approved 4-layer stationary Hero eye system (`public/images/character/eye-system/{sclera,iris,face-mask,eyelids-closed}.png`): clean white sclera (`z-0`), two independent unmodified circular iris instances with exact `1254×1254` center compensation (`z-10`, moved via `requestAnimationFrame` only), transparent foreground portrait mask occluding iris edges naturally behind real glasses and lashes (`z-20`), aligned eyelid-only blinking overlay (`z-30`, randomized `2.8–5.8s`, `120ms` closed — no full-portrait swap), and alternating `celebrate`/`thumbs-up` reaction overlays (`z-40`, `130ms`).
+- Removed confirmed obsolete, unreferenced assets (`public/images/character/eye-tracking/`, `blink.png`, `idle.png`, ~5.47 MB reclaimed) while preserving all active assets, user backups (`face-mask1.png`, `sclera1.png`), docs, and tracked starter files.
+- Implemented the interactive Skills section (`src/components/Skills.jsx`, `SkillsArc.jsx`, `SkillSegment.jsx`, `SkillDetails.jsx`, `src/data/skills.js`) and shared single-instance `PortfolioStage.jsx` so the existing `<Character />` glides smoothly from Hero (right) to Skills (left) on laptop/desktop without duplicating or remounting, preserving eye tracking, blinking, and click reactions. Built an open 180° curved radial arc (`164°` span, 6 segments, restrained lavender highlight, one-time opening reveal spin, preselected `Programming Languages`, empty Cybersecurity state awaiting confirmed skills, native HTML `<button>` tablist + keyboard arrows/Home/End, and top-facing curved arch on mobile/tablet).
+- Refined the Hero-to-Skills character transition to replace `calc(100cqw - 100%)` transform snapping with `ResizeObserver`-measured `--char-max-x` pure `px ↔ px` interpolation (`820ms cubic-bezier(0.22, 1, 0.36, 1)`, gated by `data-ready="true"` after initial paint to skip load slide-in).
+- Redesigned and enlarged the Skills radial wheel interaction: scaled the mirrored left-curving `(` wheel to occupy ~78–84% of viewport height (`viewBox 620×740`, `innerR=238, outerR=326`, `172°` span, `84svh` cap `54rem`) with the editorial header and `SkillDetails` embedded inside its hollow right-side interior; removed detached outer category labels and made the six numbered curved SVG wedges (`01`–`06`) themselves the direct hover (`mouse`/`pen`), click, tap, and keyboard `role="tab"` controls using a single `activeId` source of truth (retaining last active category on pointer leave); expanded `src/data/skills.js` with concise neutral descriptions and optional `context` (`Cybersecurity` remains empty with `"Skills to be added."`); enlarged the compact mobile/tablet curved arch so each wedge exceeds `47×49px` touch targets at `375px`.
+- Implemented the three-zone Skills composition (`DEC-024`) and cinematic Hero-to-Skills zoom-in transition: Zone A left unframed single-instance Character (scaled/centered via `ResizeObserver` `--char-skills-scale` / `--char-skills-y`), Zone B middle tall tight-framed radial wheel (`viewBox 394×740`, `~74–84%` viewport height), Zone C dedicated right-side editorial Content Panel (`.skills-content-rail` outside the hollow interior). Synchronized clipped backdrop zoom (`scale(1.08)`), Hero departure zoom (`scale(1.075)`), Character glide, wheel reveal (`scale(0.9) rotate(26deg)`), and panel entrance with clean reverse transitions and full `prefers-reduced-motion` support.
+- Removed the Skills character portrait frame (`.stage-portrait-frame`, border, corner ticks, and `Portrait · 02` label) so the character sits naturally against the deep plum background. Replaced `src/data/skills.js` categories with confirmed technologies (`Cybersecurity` removed): `Programming Languages` (JavaScript, TypeScript), `Frontend Development` (HTML5, CSS, React, Tailwind CSS), `Backend Development` (Node.js, Express.js), `Databases` (MongoDB), `Frameworks & Libraries` (Next.js, React Router, React Hook Form, Zod, DaisyUI), and `Tools & Platforms` (Vite, Git, GitHub, VS Code, ESLint, Cloudinary).
+- Implemented the interactive About section (`DEC-025`) between Hero and Skills (`src/data/about.js`, `src/components/About.jsx`, `AboutInvitation.jsx`, `AboutConversation.jsx`): extended `PortfolioStage.jsx` to 3 stages (`hero` right → `about` center / host left → `skills` left) with single-instance `<Character />` and brief `thumbs-up` reaction on open; added Google Fonts `Gochi Hand` (`--font-hand`) used selectively; built organic liquid-glass invitation bubble with native CSS FLIP expansion into the `role="dialog"` panel over a fixed cinematic blur scrim (`z-40`) with `inert` + selective blur on `Navbar`, Hero, Skills, and Stage A while keeping Character (`z-45`) and Conversation (`z-50`) razor sharp; added 4 grounded free-order conversation topics (`Sri Bhoomi Organics`, `F6 Gym` / `F6 Fitness Studio`, neutrally scoped `Sign Language Recognition Glove`, approved learning topics, and playful non-fabricated outside-coding reply); bottom-anchored sheet on mobile and full `prefers-reduced-motion` support.
+- Fixed three About & Character bugs: (1) centered the combined `[Character + gap + Invitation Bubble]` unit symmetrically via `--char-about-x` and `--about-bubble-x` / `--about-bubble-w` instead of centering the character alone; (2) fixed `AboutConversation.jsx` staying stuck at `opacity: 0` under React 19 `StrictMode` (removed the persistent `measuredRef` guard blocking remount #2 from triggering `setFlipReady(true)`, neutralized `transform` during `getBoundingClientRect()`, added a `100ms` safety fallback, and stabilized focus cleanup with `onRequestCloseRef`); (3) aligned the untouched `eyelids-closed.png` behind `face-mask.png` (`z-15 < z-20`) as two CSS-clipped per-eye slices matching the updated `sclera.png`/`face-mask.png` holes (`1,330` → `38` soft edge px uncovered, visually eliminating white crescents across Hero, About, and Skills).
+- Implemented Milestone 1 — Curved 3D `/projects` Gallery (`DEC-026`): added zero-dependency History API routing (`useRoute.js`), scoped `Dark`/`Light`/`System` theme persistence (`useTheme.js` applied via `data-projects-theme` without touching main portfolio theme), structured project data (`src/data/projects.js`) for all 5 projects (`Sri Bhoomi Organics`, `F6 Gym`, `Sign Language Recognition Glove`, `Anomalies Detection`, `Emergency Ventilator`), editorial placeholder tiles (`"Preview pending"`), concave amphitheatre CSS 3D gallery (`CurvedProjectTrack.jsx`, `ProjectGalleryItem.jsx`, `ProjectsGallery.jsx`, `ProjectGalleryHeader.jsx`, `src/styles/projects.css`) supporting mouse wheel, horizontal trackpad, drag, touch swipe, keyboard arrows/Home/End, prev/next buttons, and clean integer snapping. Replaced all legacy fitness studio references across docs with `F6 Gym`.
+- Connected main portfolio `/` to `/projects` via existing `useRoute.js` navigation: Hero `View Projects` CTA, Navbar `Projects` link (desktop + mobile), and new main-page `ProjectsTeaser.jsx` (`#projects` concise intro, minimal 5-item index, and `Explore all projects →` CTA — zero duplicate gallery on `/`).
 
 ### Not Yet Started
 
-- Project environment setup.
-- React and Vite configuration.
-- Tailwind configuration.
-- Detailed external design research.
-- Final design system.
-- Character asset selection.
-- Navbar implementation.
-- Hero implementation.
-- Remaining portfolio sections.
+- Full Hero typography/layout redesign (oversized expressive headline, handwritten annotation, vertical identity text, scroll indicator) — pending separate approval.
+- Optional WebP compression of `public/images/character/*.png` when `cwebp`/Squoosh tooling is available (currently lossless PNGs totaling ~3.0 MB).
+- Detailed external design research (live Framer reference inspection still pending Chrome remote debugging).
+- Remaining portfolio sections (About, Projects, Experience & Education, Mini-Game, Contact, Footer).
 
 ---
 
@@ -183,9 +196,11 @@ Establish a reliable project specification before implementation.
 
 ## 9. Current Implementation Status
 
-No application implementation has been approved or completed yet.
-
-Do not assume that proposed architecture or design specifications have already been implemented.
+- **Completed (awaiting review):** Tailwind CSS v4 setup, global floating dark capsule Navbar (`Navbar.jsx`, `navigation.js`, `useActiveSection.js`), shared single-instance `PortfolioStage.jsx` orchestrating Hero (`Hero.jsx`, `HeroContent.jsx`, `Character.jsx`, `eye-system/*.png`), interactive hybrid-conversation About (`About.jsx`, `AboutInvitation.jsx`, `AboutConversation.jsx`, `about.js`), and the frameless three-zone Skills section (`Skills.jsx`, `SkillsArc.jsx`, `SkillSegment.jsx`, `SkillDetails.jsx`, `skills.js`).
+- **Not yet implemented:** Full expressive Hero composition redesign (if desired), Projects, Experience & Education, Mini-Game, Contact, and Footer sections.
+- **Verification notes:** `npm run lint`, `npm run build`, CSS marker checks, and dev server route checks pass cleanly. Live visual/interactive browser testing (character glide transition, opening arc spin, all 6 segment clicks, keyboard arrow traversal, reduced-motion emulation, and responsive screenshots at `375px`/`768px`/`1024px`/`1440px`) requires review in a running browser. Cybersecurity skills remain intentionally empty until confirmed.
+- **Social links:** GitHub and LinkedIn entries are configured in `src/data/hero.js` with empty URLs and stay hidden until actual profile URLs are supplied.
+- **Brand identity:** Navbar displays **`Sabareesh`** with monogram **`R`** (configured in `src/data/navigation.js`).
 
 ---
 

@@ -209,7 +209,7 @@ Present meaningful development work.
 Potential projects include:
 
 - Sri Bhoomi Organics
-- MR & MRS Unisex Fitness Studio
+- F6 Gym (F6 Fitness Studio)
 - Sign Language Recognition Glove
 - Other approved projects
 
