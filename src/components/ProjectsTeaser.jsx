@@ -1,4 +1,5 @@
 import { PROJECTS } from '../data/projects'
+import { resolveHref } from '../hooks/useRoute'
 
 function ArrowRightIcon() {
   return (
@@ -59,11 +60,11 @@ export default function ProjectsTeaser({ onNavigate, dimmed = false }) {
 
           <div className="mt-8">
             <a
-              href="/projects"
+              href={resolveHref('/projects')}
               onClick={handleExplore}
               className="group inline-flex min-h-[3rem] items-center gap-2 rounded-full bg-[var(--ink-primary)] px-6 py-3 text-[14.5px] font-medium tracking-[-0.01em] whitespace-nowrap text-[var(--cta-ink)] no-underline transition-colors duration-200 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] motion-reduce:transition-none"
             >
-              <span>Explore all projects</span>
+              <span>Explore All Projects</span>
               <ArrowRightIcon />
             </a>
           </div>

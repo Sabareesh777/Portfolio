@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { BRAND, CONTACT_CTA, NAV_LINKS, TRACKED_SECTION_IDS } from '../data/navigation'
 import { useActiveSection } from '../hooks/useActiveSection'
+import { resolveHref } from '../hooks/useRoute'
 
 const DESKTOP_MEDIA_QUERY = '(min-width: 1024px)'
 const MOBILE_PANEL_ID = 'mobile-navigation-panel'
@@ -324,7 +325,7 @@ export default function Navbar({ dimmed = false, onNavigate }) {
                 return (
                   <li key={link.id}>
                     <a
-                      href={link.href}
+                      href={resolveHref(link.href)}
                       aria-current={isActive ? 'location' : undefined}
                       onClick={(event) => handleAnchorClick(event, link.href)}
                       className={`relative flex items-center rounded-full px-3.5 py-2 text-[13.5px] font-medium tracking-[-0.01em] whitespace-nowrap no-underline transition-[color,background-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--nav-focus)] motion-reduce:transition-none ${
@@ -382,7 +383,7 @@ export default function Navbar({ dimmed = false, onNavigate }) {
               return (
                 <li key={link.id}>
                   <a
-                    href={link.href}
+                    href={resolveHref(link.href)}
                     aria-current={isActive ? 'location' : undefined}
                     onClick={(event) => handleAnchorClick(event, link.href, { closeMenu: true })}
                     className={`flex min-h-[3rem] items-center justify-between rounded-2xl px-4 py-3 text-[15px] font-medium tracking-[-0.01em] no-underline transition-[color,background-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--nav-focus)] motion-reduce:transition-none ${

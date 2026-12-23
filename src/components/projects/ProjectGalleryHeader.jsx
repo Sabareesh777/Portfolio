@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { BRAND } from '../../data/navigation'
+import { resolveHref } from '../../hooks/useRoute'
 
 const THEME_OPTIONS = [
   { id: 'dark', label: 'Dark', shortLabel: 'Dark' },
@@ -81,7 +82,7 @@ export default function ProjectGalleryHeader({
     <header className="pg-header">
       {/* Left: Brand wordmark returning to main portfolio */}
       <a
-        href="/"
+        href={resolveHref('/')}
         onClick={(event) => handleGoHome(event, '/')}
         aria-label="Back to Sabareesh main portfolio"
         className="inline-flex min-h-[2.75rem] items-center gap-2.5 justify-self-start rounded-full border border-[var(--pg-border)] bg-[var(--pg-control-bg)] py-1 pr-3.5 pl-1.5 text-[var(--pg-ink)] no-underline transition-colors duration-200 hover:bg-[var(--pg-control-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pg-accent)] motion-reduce:transition-none"
@@ -193,7 +194,7 @@ export default function ProjectGalleryHeader({
             ].map((item) => (
               <li key={item.href}>
                 <a
-                  href={item.href}
+                  href={resolveHref(item.href)}
                   onClick={(event) => handleGoHome(event, item.href)}
                   className="flex min-h-[2.75rem] items-center justify-between rounded-xl px-3 py-2 text-[13.5px] font-medium text-[var(--pg-muted)] no-underline transition-colors duration-150 hover:bg-[var(--pg-control-hover)] hover:text-[var(--pg-ink)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--pg-accent)] motion-reduce:transition-none"
                 >

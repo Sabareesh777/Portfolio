@@ -1,4 +1,5 @@
 import { HERO_CONTENT, SOCIAL_LINKS } from '../data/hero'
+import { resolveHref } from '../hooks/useRoute'
 
 function prefersReducedMotion() {
   if (typeof window === 'undefined' || !window.matchMedia) return false
@@ -104,7 +105,7 @@ export default function HeroContent({ onPositiveHint, onNavigate }) {
 
       <div className="hero-enter hero-delay-3 mt-7 flex w-full max-w-[22rem] flex-col gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:justify-center lg:justify-start">
         <a
-          href={HERO_CONTENT.primaryCta.href}
+          href={resolveHref(HERO_CONTENT.primaryCta.href)}
           onClick={(event) => handleCtaClick(event, HERO_CONTENT.primaryCta.href)}
           onMouseEnter={() => setHint(true)}
           onMouseLeave={() => setHint(false)}

@@ -100,11 +100,16 @@ ai-portfolio/
 |   |   |-- SkillSegment.jsx      # Implemented (SVG arc sector visual + native accessible button)
 |   |   |-- SkillDetails.jsx      # Implemented (unboxed editorial skill readout)
 |   |   |-- ProjectsTeaser.jsx    # Implemented (main-page #projects teaser linking to /projects)
-|   |   |-- projects/             # Implemented (Milestone 1: Curved 3D /projects gallery & header)
+|   |   |-- projects/             # Implemented (Milestones 1 & 2: /projects gallery & /projects/:slug detail pages)
 |   |   |   |-- ProjectsGallery.jsx
 |   |   |   |-- CurvedProjectTrack.jsx
 |   |   |   |-- ProjectGalleryItem.jsx
 |   |   |   |-- ProjectGalleryHeader.jsx
+|   |   |   |-- ProjectDetailPage.jsx
+|   |   |   |-- ProjectInformation.jsx
+|   |   |   |-- ProjectImageViewer.jsx
+|   |   |   |-- ProjectThumbnailNavigation.jsx
+|   |   |   |-- ProjectStory.jsx
 |   |   |-- ProjectCard.jsx       # (proposed)
 |   |   |-- Experience.jsx        # (proposed)
 |   |   |-- MiniGame.jsx          # (proposed)

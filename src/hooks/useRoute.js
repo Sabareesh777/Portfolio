@@ -26,6 +26,13 @@ function addBasePath(pathname) {
   return `${BASE_PATH}${clean === '/' ? '/' : clean}`
 }
 
+export function resolveHref(to) {
+  if (!to || to.startsWith('#')) return to || '#'
+  const [pathPart, hashPart] = to.split('#')
+  const baseHref = addBasePath(pathPart || '/')
+  return hashPart ? `${baseHref}#${hashPart}` : baseHref
+}
+
 export function parseRoute(pathname) {
   const clean = stripBasePath(pathname)
 

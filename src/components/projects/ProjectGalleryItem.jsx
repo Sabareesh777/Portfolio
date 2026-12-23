@@ -1,3 +1,5 @@
+import { resolveHref } from '../../hooks/useRoute'
+
 export default function ProjectGalleryItem({
   project,
   isActive,
@@ -23,7 +25,7 @@ export default function ProjectGalleryItem({
       >
         {project.coverImage ? (
           <img
-            src={project.coverImage}
+            src={resolveHref(project.coverImage)}
             alt={`${project.title} preview`}
             loading={isActive ? 'eager' : 'lazy'}
             draggable={false}
