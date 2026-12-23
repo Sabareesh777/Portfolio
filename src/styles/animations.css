@@ -769,6 +769,68 @@
   animation: about-dot-pulse 900ms ease-in-out infinite;
 }
 
+/* =========================================================================
+   Contact Section — Liquid Glass Surface & Form Controls
+   ========================================================================= */
+
+.contact-section {
+  background-color: #100818;
+  background-image:
+    radial-gradient(
+      52% 48% at 76% 42%,
+      rgba(94, 48, 128, 0.24) 0%,
+      rgba(16, 8, 24, 0) 100%
+    ),
+    radial-gradient(
+      40% 36% at 18% 72%,
+      rgba(229, 169, 76, 0.045) 0%,
+      rgba(16, 8, 24, 0) 100%
+    );
+}
+
+.contact-glass {
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+}
+
+.contact-input {
+  width: 100%;
+  min-height: 2.875rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(16, 8, 24, 0.44);
+  padding: 0.72rem 0.95rem;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink-primary);
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.contact-input::placeholder {
+  color: rgba(154, 142, 172, 0.65);
+}
+
+.contact-input:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.contact-input:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
+  border-color: rgba(229, 169, 76, 0.55);
+  background: rgba(16, 8, 24, 0.62);
+}
+
+.contact-input[aria-invalid='true'] {
+  border-color: rgba(229, 169, 76, 0.72);
+}
+
+.contact-textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
 /* Global reduced-motion override placed last so source order always wins */
 @media (prefers-reduced-motion: reduce) {
   .portfolio-stage[data-ready='true'] .stage-bg-zoom,
@@ -785,7 +847,8 @@
   .about-scrim,
   .about-scrim[data-state='closing'],
   .about-dialog-panel,
-  .about-dialog-panel[data-state='closing'] {
+  .about-dialog-panel[data-state='closing'],
+  .contact-input {
     transition: none;
   }
 

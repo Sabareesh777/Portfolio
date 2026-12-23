@@ -9,7 +9,6 @@ export const NAV_LINKS = [
   { id: 'about', label: 'About', href: '#about', index: '01' },
   { id: 'skills', label: 'Skills', href: '#skills', index: '02' },
   { id: 'projects', label: 'Projects', href: '/projects', index: '03' },
-  { id: 'experience', label: 'Experience', href: '#experience', index: '04' },
 ]
 
 export const CONTACT_CTA = {

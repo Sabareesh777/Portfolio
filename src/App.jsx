@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import PortfolioStage from './components/PortfolioStage'
 import ProjectsTeaser from './components/ProjectsTeaser'
@@ -45,7 +47,9 @@ function App() {
           onNavigate={navigate}
         />
         <ProjectsTeaser onNavigate={navigate} dimmed={isAboutOpen} />
+        <Contact dimmed={isAboutOpen} />
       </main>
+      <Footer onNavigate={navigate} dimmed={isAboutOpen} />
     </>
   )
 }

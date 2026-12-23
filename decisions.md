@@ -483,6 +483,22 @@ Delivers a Folioir-inspired curved 3D project showcase with full input/theme/rou
 
 ---
 
+## DEC-027: Navbar Experience Removal, Liquid-Glass Contact Section & Footer
+
+**Status:** ACCEPTED
+
+**Decision:**
+
+- **Navbar update:** Remove `Experience` from `NAV_LINKS` in `src/data/navigation.js` (`About`, `Skills`, `Projects` remain + `Contact` CTA). `TRACKED_SECTION_IDS` automatically updates to `['about', 'skills', 'projects', 'contact']`.
+- **Contact section (`src/components/Contact.jsx`, `src/data/contact.js`):** Implement `#contact` matching the deep-plum visual language with a `.liquid-glass` form card (`Name`, `Email`, `Subject`, `Message`), client-side validation, accessible inline `role="alert"` errors, and an honest frontend-only validated status message (no fake delivery claims since no backend/email service exists).
+- **Footer (`src/components/Footer.jsx`):** Editorial closing band after `</main>` with `Sabareesh` / `R` branding, section navigation excluding Experience, conditional verified social links, dynamic current year copyright, and reduced-motion-safe `Back to top` control.
+
+**Reason:**
+
+Keeps navigation aligned with implemented portfolio sections, preserves honesty around static frontend capabilities, and completes the main landing page flow without adding dependencies or touching `/projects` routes.
+
+---
+
 ## Decision Management Rules
 
 1. Every significant approved decision must be recorded.

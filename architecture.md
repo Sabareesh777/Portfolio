@@ -113,8 +113,8 @@ ai-portfolio/
 |   |   |-- ProjectCard.jsx       # (proposed)
 |   |   |-- Experience.jsx        # (proposed)
 |   |   |-- MiniGame.jsx          # (proposed)
-|   |   |-- Contact.jsx           # (proposed)
-|   |   |-- Footer.jsx            # (proposed)
+|   |   |-- Contact.jsx           # Implemented (liquid-glass form, honest frontend-only validation)
+|   |   |-- Footer.jsx            # Implemented (wordmark, nav excluding Experience, copyright, Back to top)
 |   |
 |   |-- hooks/
 |   |   |-- useActiveSection.js   # Implemented (IntersectionObserver active-section tracker)
@@ -128,7 +128,8 @@ ai-portfolio/
 |   |   |-- hero.js               # Implemented (Hero copy, CTAs, empty social URLs, character assets & timings)
 |   |   |-- skills.js             # Implemented (6 confirmed skill categories, no Cybersecurity or ratings)
 |   |   |-- about.js              # Implemented (invitation, intro messages, 4 structured hybrid conversation topics)
-|   |   |-- projects.js           # Implemented (5 structured projects; editorial placeholders pending real screenshots)
+|   |   |-- projects.js           # Implemented (5 structured projects; illustrative plates pending real screenshots)
+|   |   |-- contact.js            # Implemented (Contact copy, field labels & validation messages)
 |   |   |-- projects.js           # (proposed)
 |   |
 |   |-- styles/

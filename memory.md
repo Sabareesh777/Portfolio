@@ -3,7 +3,7 @@
 
 **Version:** 1.0  
 **Last Updated:** 22 December 2026  
-**Current Phase:** Implementation (Milestone 2 Reusable `/projects/:slug` Detail Pages Completed — Awaiting Review)
+**Current Phase:** Implementation (Navbar Updated, Contact & Footer Implemented — Awaiting Review)
 
 ---
 
@@ -138,6 +138,7 @@ The final order and layout are subject to design research and approval.
 - Implemented Milestone 1 — Curved 3D `/projects` Gallery (`DEC-026`): added zero-dependency History API routing (`useRoute.js`), scoped `Dark`/`Light`/`System` theme persistence (`useTheme.js` applied via `data-projects-theme` without touching main portfolio theme), structured project data (`src/data/projects.js`) for all 5 projects (`Sri Bhoomi Organics`, `F6 Gym`, `Sign Language Recognition Glove`, `Anomalies Detection`, `Emergency Ventilator`), editorial placeholder tiles (`"Preview pending"`), concave amphitheatre CSS 3D gallery (`CurvedProjectTrack.jsx`, `ProjectGalleryItem.jsx`, `ProjectsGallery.jsx`, `ProjectGalleryHeader.jsx`, `src/styles/projects.css`) supporting mouse wheel, horizontal trackpad, drag, touch swipe, keyboard arrows/Home/End, prev/next buttons, and clean integer snapping. Replaced all legacy fitness studio references across docs with `F6 Gym`.
 - Connected main portfolio `/` to `/projects` via existing `useRoute.js` navigation: Hero `View Projects` CTA, Navbar `Projects` link (desktop + mobile), and new main-page `ProjectsTeaser.jsx` (`#projects` concise intro, minimal 5-item index, and `Explore All Projects →` CTA — zero duplicate gallery on `/`), with base-path support (`resolveHref`) for `/Portfolio/`.
 - Implemented Milestone 2 — Complete Project Data & Reusable Case-Study Detail Pages (`/projects/:slug`): updated `src/data/projects.js` for all five projects (`sri-bhoomi-organics`, `f6-gym`, `sign-language-recognition-glove`, `anomalies-detection`, `emergency-ventilator`) with grounded facts for Sri Bhoomi Organics and F6 Gym and conservative provisional copy for the remaining three; generated 15 local illustrative `1280×800` SVG visual plates under `public/images/projects/<slug>/{01,02,03}.svg` (ready for real screenshot swaps); built reusable 3-zone `ProjectDetailPage.jsx` (`ProjectInformation`, `ProjectImageViewer`, `ProjectThumbnailNavigation`, `ProjectStory`) with sticky desktop columns, horizontal mobile thumbnail strip, keyboard navigation, conditional story sections, and persistent scoped Dark/Light/System theming.
+- Removed `Experience` from Navbar (`src/data/navigation.js`), built the liquid-glass `#contact` section (`src/components/Contact.jsx`, `src/data/contact.js`) with honest client-side validation (no fake submission delivery), and added `src/components/Footer.jsx` (wordmark, section links excluding Experience, dynamic copyright year, conditional social links, and `Back to top`), integrated into `src/App.jsx` (`DEC-027`).
 
 ### Not Yet Started
 
@@ -197,8 +198,8 @@ Establish a reliable project specification before implementation.
 
 ## 9. Current Implementation Status
 
-- **Completed (awaiting review):** Tailwind CSS v4 setup, global floating dark capsule Navbar (`Navbar.jsx`, `navigation.js`, `useActiveSection.js`), shared single-instance `PortfolioStage.jsx` orchestrating Hero (`Hero.jsx`, `HeroContent.jsx`, `Character.jsx`, `eye-system/*.png`), interactive hybrid-conversation About (`About.jsx`, `AboutInvitation.jsx`, `AboutConversation.jsx`, `about.js`), and the frameless three-zone Skills section (`Skills.jsx`, `SkillsArc.jsx`, `SkillSegment.jsx`, `SkillDetails.jsx`, `skills.js`).
-- **Not yet implemented:** Full expressive Hero composition redesign (if desired), Projects, Experience & Education, Mini-Game, Contact, and Footer sections.
+- **Completed (awaiting review):** Tailwind CSS v4 setup, global floating dark capsule Navbar (`About`, `Skills`, `Projects`, `Contact`), shared single-instance `PortfolioStage.jsx` orchestrating Hero (`Character.jsx`), interactive About, and frameless three-zone Skills, main-page `ProjectsTeaser.jsx`, liquid-glass `Contact.jsx`, `Footer.jsx`, curved 3D `/projects` gallery, and reusable `/projects/:slug` detail pages.
+- **Not yet implemented:** Experience & Education section, Mini-Game section, real project screenshots, and optional backend/email service for Contact.
 - **Verification notes:** `npm run lint`, `npm run build`, CSS marker checks, and dev server route checks pass cleanly. Live visual/interactive browser testing (character glide transition, opening arc spin, all 6 segment clicks, keyboard arrow traversal, reduced-motion emulation, and responsive screenshots at `375px`/`768px`/`1024px`/`1440px`) requires review in a running browser. Cybersecurity skills remain intentionally empty until confirmed.
 - **Social links:** GitHub and LinkedIn entries are configured in `src/data/hero.js` with empty URLs and stay hidden until actual profile URLs are supplied.
 - **Brand identity:** Navbar displays **`Sabareesh`** with monogram **`R`** (configured in `src/data/navigation.js`).
